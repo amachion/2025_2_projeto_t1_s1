@@ -29,7 +29,7 @@ app.post ('/filmes', (req, res) => {
     const filme = {titulo: titulo, sinopse: sinopse}
     //inserir o filme novo na base filmes, NA MEMÓÓÓRIA
     filmes.push(filme)
-    //para ver se funcionou
+    //para carregar a tabela do front atualizada
     res.send(filmes)
 })
 
