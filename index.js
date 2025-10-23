@@ -1,3 +1,7 @@
+//essa é a conexão do banco
+//mongodb+srv://andreiamachion_db_user:<senha>@cluster0.d7majmq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+
+
 const express = require("express");
 const cors = require("cors");
 const app = express();
