@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const dotenv = require ("dotenv");
 const uniqueValidator = require("mongoose-unique-validator");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 const app = express();
 dotenv.config();
 app.use(express.json());
@@ -65,6 +66,29 @@ app.post('/signup', async (req, res) => {
   }
 })
 
+app.post ('/login', async (req, res) => {
+  //captura o que o usuário digitou
+    const login = req.body.login
+    const password = req.body.password
+    //busca no MongoDB
+    const user = await Usuario.findOne({login: login})
+    if (!user) {
+      //não encontramos o usuário
+      return res.status(401).json({mensagem: "usuário inválido"})
+    }
+    //se o usuário existe, vamos verificar a senha
+    const senhaValida = await bcrypt.compare (password, user.password)
+    if (!senhaValida) {
+      return res.status(401).json({mensagem: "senha inválida"})
+    }
+    //usuário encontrado, vamos gerar o token e repassar
+    const token = jwt.sign(
+      {login: login},
+      "chave-secreta",
+      {expiresIn: "1h"}
+    )
+    res.status(200).json({token: token})
+})
 
 const stringConexao = process.env.CONEXAO_BD;
 
