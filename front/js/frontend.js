@@ -1,13 +1,10 @@
 const protocolo = "http://";
 const URLbase = "localhost:3000";
-const filmesEndpoint = "/filmes";
 
-async function obtemFilmes(nome) {
-  //console.log("teste");
-  //montar a URL completa
+async function obtemFilmes() {
+  const filmesEndpoint = "/filmes";
   const URLcompleta = `${protocolo}${URLbase}${filmesEndpoint}`;
   const filmes = (await axios.get(URLcompleta)).data;
-  //console.log(filmes);
   let tabela = document.querySelector(".filmes");
   let corpoTabela = tabela.getElementsByTagName("tbody")[0];
   for (let filme of filmes) {
@@ -19,6 +16,7 @@ async function obtemFilmes(nome) {
   }
 }
 async function cadastrarFilme() {
+  const filmesEndpoint = "/filmes";
   const URLcompleta = `${protocolo}${URLbase}${filmesEndpoint}`;
   let tituloInput = document.querySelector("#tituloInput");
   let sinopseInput = document.querySelector("#sinopseInput");
@@ -46,6 +44,43 @@ async function cadastrarFilme() {
     setTimeout(() => {
         alert.classList.add('d-none')
         alert.classList.remove('show')
+    }, 2000)
+  }
+}
+
+async function cadastrarUsuario () {
+  let usuarioCadastroInput = document.querySelector('#usuarioCadastroInput')
+  let passwordCadastroInput = document.querySelector('#passwordCadastroInput')
+  let usuarioCadastro = usuarioCadastroInput.value
+  let passwordCadastro = passwordCadastroInput.value
+  if (usuarioCadastro && passwordCadastro) {
+    try {
+      let cadastroEndpoint = '/signup'
+      let URLcompleta = `${protocolo}${URLbase}${cadastroEndpoint}`
+      await axios.post (URLcompleta, {login: usuarioCadastro, password: passwordCadastro})
+      usuarioCadastroInput.value = ""
+      passwordCadastroInput.value = ""
+      let alert = document.querySelector(".alert-modal-cadastro")
+      alert.innerHTML = "Usuário cadastrado com sucesso!"
+      alert.classList.add('show', 'alert-success')
+      alert.classList.remove('d-none')
+      setTimeout(() => {
+        alert.classList.add('d-none')
+        alert.classList.remove('show')
+      }, 2000)
+    }
+    catch (erro) {
+      //vamos tratar
+    }
+  }
+  else {
+    let alert = document.querySelector('.alert-modal-cadastro')
+    alert.innerHTML = 'Preencha todos os campos'
+    alert.classList.add('show', 'alert-danger')
+    alert.classList.remove('d-none')
+    setTimeout(() => {
+      alert.classList.add('d-none')
+      alert.classList.remove('show')
     }, 2000)
   }
 }
